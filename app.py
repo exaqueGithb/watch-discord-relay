@@ -197,7 +197,7 @@ PAGE = r"""<!DOCTYPE html>
   }
   body { overflow: hidden; }
   .hidden { display: none !important; }
-  .screen { position: fixed; inset: 0; display: flex; flex-direction: column; }
+  .screen { position: fixed; inset: 0; display: flex; flex-direction: column; background: #000; }
   .wrap { width: 100%; max-width: 440px; margin: 0 auto; height: 100%; display: flex; flex-direction: column; }
 
   /* lock */
@@ -271,7 +271,7 @@ PAGE = r"""<!DOCTYPE html>
 </head>
 <body>
 
-<div id="lock" class="screen">
+<div id="lock" class="screen hidden">
   <div class="wrap">
     <div class="brand">Watch Relay</div>
     <form id="pin-form">
@@ -495,6 +495,7 @@ PAGE = r"""<!DOCTYPE html>
   function loadMessages() {
     if (!current || loading) return Promise.resolve();
     loading = true;
+    var isFirstLoad = !lastId;
     var q = '?channel=' + encodeURIComponent(current.id) + (lastId ? '&after=' + encodeURIComponent(lastId) : '');
     return api('/api/messages' + q).then(function (data) {
       var list = data.messages || [];
@@ -506,10 +507,10 @@ PAGE = r"""<!DOCTYPE html>
         if (empty && list.length) empty.remove();
       }
       appendAll(list);
+      if (isFirstLoad) scrollBottom();
       if (list.length) {
         lastId = list[list.length - 1].id;
         if (!firstId) firstId = list[0].id;
-        if (!lastId) scrollBottom();
       }
       setDot(true);
     }).catch(function (err) {
@@ -583,6 +584,7 @@ PAGE = r"""<!DOCTYPE html>
       var pick = null;
       if (saved) pick = channels.filter(function (c) { return c.id === saved; })[0] || null;
       if (!pick) pick = st.default || channels[0] || null;
+      hide($('#lock'));
       show($('#app'));
       if (!pick) {
         $('#channel-name').textContent = '채널 없음';
