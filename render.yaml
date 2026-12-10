@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: watch-discord-relay
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.6
+      - key: DISCORD_BOT_TOKEN
+        sync: false
+      - key: WATCH_PIN
+        sync: false
+      - key: DEFAULT_CHANNEL_ID
+        sync: false
