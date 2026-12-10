@@ -267,6 +267,43 @@ PAGE = r"""<!DOCTYPE html>
   }
   #channel-list li button.sel { outline: 1px solid #5865f2; }
   #channel-list li button .gname { color: #6b6b70; font-size: 11px; margin-right: 6px; }
+
+  /* phones: a little more breathing room than the default */
+  @media (max-width: 500px) and (min-height: 551px) {
+    header { padding: 8px 12px; }
+    #messages { padding: 8px 12px 10px; }
+    #composer { padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
+  }
+
+  /* round watch screens (Galaxy Watch Chrome, 360-480px square).
+     The paddings are in vmin so the four corners of the header and the
+     composer stay inside the circular bezel at any watch size:
+     a box starting 12vmin below the top and inset 20vmin on the sides
+     sits inside the circle (the corner needs 17.5vmin there). */
+  @media (max-width: 500px) and (max-height: 550px) {
+    header {
+      padding: 12vmin 20vmin 2vmin;
+      border-bottom: 0;
+      background-image: linear-gradient(#1d1d20, #1d1d20);
+      background-size: calc(100% - 40vmin) 1px;
+      background-position: center bottom;
+      background-repeat: no-repeat;
+    }
+    #messages { padding: 2vmin 11vmin; }
+    #composer {
+      padding: 2vmin 20vmin 12vmin;
+      border-top: 0;
+      background-image: linear-gradient(#1d1d20, #1d1d20);
+      background-size: calc(100% - 40vmin) 1px;
+      background-position: center top;
+      background-repeat: no-repeat;
+    }
+    #lock .wrap { padding: 10vmin 12vmin; }
+    #sheet { padding: 15vmin 17vmin 11vmin; }
+    .sheet-head { padding: 2px 2px 6px; }
+    #channel-list { padding-bottom: 9vmin; }
+    #toast { bottom: 24vmin; }
+  }
 </style>
 </head>
 <body>
