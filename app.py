@@ -136,7 +136,8 @@ async def resolve_channel(channel_id: int):
         return channel
     try:
         return await bot.fetch_channel(channel_id)
-    except (discord.NotFound, discord.Forbidden, discord.HTTPException):
+    except Exception:
+        # not found, no access, or the bot is not connected yet
         return None
 
 
